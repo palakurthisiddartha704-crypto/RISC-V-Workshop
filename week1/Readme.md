@@ -41,7 +41,6 @@ int main() {
 }
 ```
 
-![sum1ton.c in Leafpad](images/01_sum1ton_c_source.png)
 
 | Line | Explanation |
 |---|---|
@@ -69,7 +68,6 @@ Output:
 Sum of numbers from 1 to 5 is 15
 ```
 
-![Native gcc run](images/02_native_gcc_run.png)
 
 - `leafpad ... &` runs the editor in the background so the terminal stays usable. The line `[4] Done leafpad sum1ton.c` appears when the editor is closed.
 - `Gtk-Message: Failed to load module "canberra-gtk-module"` is a harmless warning about a missing sound module.
@@ -103,7 +101,6 @@ riscv64-unknown-elf-objdump -d sum1ton.o | less
 
 #### Start of the `.text` section
 
-![objdump start](images/03_objdump_start_section.png)
 
 The output begins with `sum1ton.o: file format elf64-littleriscv`, meaning a 64-bit little-endian RISC-V ELF. The first functions are runtime startup code, not your code:
 
@@ -125,7 +122,6 @@ Key lines in `_start`:
 
 #### The `main` function
 
-![main disassembly](images/04_objdump_main.png)
 
 `main` is at address **`0x10184`**:
 
@@ -149,7 +145,6 @@ Key lines in `_start`:
 
 #### Library code after `main`
 
-![libgcc routines](images/05_objdump_libgcc_routines.png)
 
 Further down, `objdump` shows statically linked support routines such as `__moddi3`, `__udivdi3` and `__clzdi2`. These come from `libgcc`. Because the program is statically linked, library code is included in the executable, which is why the disassembly is so long compared with the 11 instructions of `main`.
 
@@ -173,7 +168,6 @@ spike -d pk sum1ton.o
 
 `-d` starts Spike in **interactive debug mode**. A `:` prompt appears where you can control execution.
 
-![Spike debug, until pc](images/06_spike_debug_until.png)
 
 Commands used:
 
@@ -189,7 +183,6 @@ Both runs ended with `Sum of numbers from 1 to 5 is 15`.
 
 ### 3.3 Stepping through instructions and watching registers
 
-![Spike register stepping](images/07_spike_debug_registers.png)
 
 This screenshot is from a version of the program with **n = 100** (the native run above it prints `Sum of numbers from 1 to 100 is 5050`). Here, `reg 0 a2` is printed before and after each executed instruction:
 
@@ -230,7 +223,6 @@ int main() {
 }
 ```
 
-![signedHighest.c](images/08_signed_program.png)
 
 The file was created with a **here-document**: `cat > signedHighest.c <<'EOF' ... EOF` writes everything typed until the line `EOF` into the file. The quotes around `'EOF'` stop the shell from expanding anything inside.
 
@@ -246,7 +238,6 @@ Highest number represented by signed long long int is 9223372036854775807
 Lowest number represented by signed long long int is -9223372036854775808
 ```
 
-![signed output](images/09_signed_spike_output.png)
 
 | Value | Formula | Result |
 |---|---|---|
@@ -270,7 +261,6 @@ int main() {
 }
 ```
 
-![unsignedHighest.c](images/10_unsigned_program.png)
 
 ```bash
 riscv64-unknown-elf-gcc -O1 -mabi=lp64 -march=rv64i -o unsignedHighest.o unsignedHighest.c
@@ -297,7 +287,6 @@ Output:
 Highest number represented by unsigned long long int is 18446744073709551615
 ```
 
-![unsigned output](images/11_unsigned_spike_output.png)
 
 Highest unsigned value = 2^64 - 1 = **18,446,744,073,709,551,615**.
 

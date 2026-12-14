@@ -59,7 +59,6 @@ int main() {
 }
 ```
 
-![C program](images/1_c_program.png)
 
 | Line | Explanation |
 |---|---|
@@ -92,7 +91,6 @@ loop:
     ret                    # return to caller
 ```
 
-![load.S](images/3_load_S.png)
 
 **Directives**
 
@@ -196,7 +194,6 @@ bbl loader
 Sum of number from 1 to 9 is 45
 ```
 
-![Spike output](images/4_spike_output.png)
 
 `bbl loader` is the boot message from the proxy kernel. The second line is the program's output, and **45 = 1+2+...+9** is correct.
 
@@ -206,7 +203,6 @@ Sum of number from 1 to 9 is 45
 
 The executable was disassembled (typically with `riscv64-unknown-elf-objdump -d 1to9_custom.o | less`, which matches the `:` pager prompt in the screenshot) to see the actual machine code.
 
-![Disassembly](images/2_disassembly.png)
 
 ### 6.1 `main` at address `0x100b0`
 
